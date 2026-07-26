@@ -38,7 +38,7 @@ function startOfWeek(date: Date) {
   return d;
 }
 
-const WEEKDAYS = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'НД'];
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 export default function CalendarPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -83,7 +83,7 @@ export default function CalendarPage() {
     const room = rooms.find(r => r.id === roomId);
     return !!user && room?.members?.[user.uid] === 'admin';
   };
-  const roomName = (roomId: string) => rooms.find(r => r.id === roomId)?.name || 'Кімната';
+  const roomName = (roomId: string) => rooms.find(r => r.id === roomId)?.name || 'Room';
 
   const weekDays = useMemo(() => (
     Array.from({ length: 7 }, (_, i) => {
@@ -155,14 +155,14 @@ export default function CalendarPage() {
       setShowModal(false);
       refresh();
     } catch (err: any) {
-      setFormError(err.message || 'Помилка. Спробуйте ще раз.');
+      setFormError(err.message || 'Error. Please try again.');
     } finally {
       setFormLoading(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Скасувати бронювання?')) {
+    if (confirm('Cancel booking?')) {
       await deleteBooking(id);
       refresh();
     }
@@ -176,10 +176,10 @@ export default function CalendarPage() {
   };
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-gray-400">Завантаження...</div>;
+    return <div className="min-h-screen flex items-center justify-center text-gray-400">Loading...</div>;
   }
 
-  const rangeLabel = `${weekDays[0].toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' })} – ${weekDays[6].toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' })}`;
+  const rangeLabel = `${weekDays[0].toLocaleDateString('en-US', { day: 'numeric', month: 'long' })} – ${weekDays[6].toLocaleDateString('en-US', { day: 'numeric', month: 'long' })}`;
 
   return (
     <div className="min-h-screen bg-[#fafaf9]">
@@ -191,11 +191,11 @@ export default function CalendarPage() {
           </div>
           <div className="flex items-center gap-4">
             <Link href="/rooms" className="text-sm bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700 transition">
-              Додати кімнату
+              Add room
             </Link>
             <span className="text-sm text-gray-400">{user?.email}</span>
             <button onClick={() => signOut(auth)} className="text-sm text-gray-500 hover:text-rose-600 transition">
-              Вийти
+              Sign out
             </button>
           </div>
         </div>
@@ -208,18 +208,18 @@ export default function CalendarPage() {
             disabled={!rooms.some(r => isAdminOf(r.id))}
             className="w-full mb-6 bg-gray-900 text-white py-3 rounded-2xl font-medium hover:bg-gray-800 transition disabled:bg-gray-300"
           >
-            + Нова подія
+            + New event
           </button>
 
           <div className="bg-white rounded-3xl p-5 border border-gray-100">
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Кімнати</h3>
+            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Rooms</h3>
             <div
               onClick={() => setRoomFilter('all')}
               className={`flex items-center gap-2 py-2.5 px-3 rounded-xl cursor-pointer transition text-sm ${
                 roomFilter === 'all' ? 'bg-gray-100 font-medium text-gray-900' : 'text-gray-600 hover:bg-gray-50'
               }`}
             >
-              Усі кімнати
+              All rooms
             </div>
             {rooms.map(room => {
               const c = colorFor(room.id, rooms);
@@ -256,7 +256,7 @@ export default function CalendarPage() {
               onClick={() => setWeekStart(startOfWeek(new Date()))}
               className="text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:bg-gray-50"
             >
-              Сьогодні
+              Today
             </button>
           </div>
 
@@ -321,14 +321,14 @@ export default function CalendarPage() {
                               onClick={() => handleJoinToggle(booking)}
                               className="text-[10px] px-2 py-0.5 rounded-full bg-white/70 hover:bg-white transition"
                             >
-                              {joined ? 'Вийти' : 'Долучитись'}
+                              {joined ? 'Leave' : 'Join'}
                             </button>
                             {isAdminOf(booking.roomId) && (
                               <button
                                 onClick={() => handleDelete(booking.id)}
                                 className="text-[10px] px-2 py-0.5 rounded-full bg-white/70 hover:bg-white transition"
                               >
-                                Скасувати
+                                Cancel
                               </button>
                             )}
                           </div>
@@ -347,7 +347,7 @@ export default function CalendarPage() {
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white p-8 rounded-3xl w-full max-w-md shadow-2xl">
             <h2 className="text-2xl font-bold mb-6 text-gray-900">
-              {editingBooking ? 'Редагувати подію' : 'Нова подія'}
+              {editingBooking ? 'Edit event' : 'New event'}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <select
@@ -356,18 +356,18 @@ export default function CalendarPage() {
                 required
                 className="w-full p-4 border border-gray-200 rounded-2xl bg-gray-50"
               >
-                <option value="" disabled>Оберіть кімнату</option>
+                <option value="" disabled>Select room</option>
                 {rooms.filter(r => isAdminOf(r.id)).map(r => (
                   <option key={r.id} value={r.id}>{r.name}</option>
                 ))}
               </select>
               <input
-                type="text" placeholder="Назва" value={formData.title}
+                type="text" placeholder="Title" value={formData.title}
                 onChange={e => setFormData({ ...formData, title: e.target.value })}
                 required className="w-full p-4 border border-gray-200 rounded-2xl bg-gray-50"
               />
               <textarea
-                placeholder="Опис (необов'язково)" value={formData.description}
+                placeholder="Description (optional)" value={formData.description}
                 onChange={e => setFormData({ ...formData, description: e.target.value })}
                 className="w-full p-4 border border-gray-200 rounded-2xl bg-gray-50 h-20"
               />
@@ -378,7 +378,7 @@ export default function CalendarPage() {
               />
               <div className="flex gap-4">
                 <div className="flex-1">
-                  <label className="text-xs text-gray-400 mb-1 block">Початок</label>
+                  <label className="text-xs text-gray-400 mb-1 block">Start</label>
                   <select
                     value={formData.startHour}
                     onChange={e => setFormData({ ...formData, startHour: +e.target.value })}
@@ -388,7 +388,7 @@ export default function CalendarPage() {
                   </select>
                 </div>
                 <div className="flex-1">
-                  <label className="text-xs text-gray-400 mb-1 block">Кінець</label>
+                  <label className="text-xs text-gray-400 mb-1 block">End</label>
                   <select
                     value={formData.endHour}
                     onChange={e => setFormData({ ...formData, endHour: +e.target.value })}
@@ -403,10 +403,10 @@ export default function CalendarPage() {
 
               <div className="flex gap-4 pt-2">
                 <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-3 border border-gray-200 rounded-2xl text-gray-600">
-                  Скасувати
+                  Cancel
                 </button>
                 <button type="submit" disabled={formLoading} className="flex-1 py-3 bg-gray-900 text-white rounded-2xl hover:bg-gray-800 disabled:bg-gray-300">
-                  {formLoading ? 'Збереження...' : 'Зберегти'}
+                  {formLoading ? 'Saving...' : 'Save'}
                 </button>
               </div>
             </form>

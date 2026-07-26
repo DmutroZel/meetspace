@@ -33,13 +33,13 @@ export default function RegisterPage() {
     setLoading(true);
 
     if (formData.password.length < 6) {
-      setError('Пароль має бути мінімум 6 символів');
+      setError('Password must be at least 6 characters');
       setLoading(false);
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Паролі не співпадають');
+      setError('Passwords do not match');
       setLoading(false);
       return;
     }
@@ -63,9 +63,9 @@ export default function RegisterPage() {
       router.push('/');
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') {
-        setError('Користувач з таким email вже існує');
+        setError('A user with this email already exists');
       } else {
-        setError('Помилка реєстрації. Спробуйте ще раз.');
+        setError('Registration failed. Please try again.');
       }
     } finally {
       setLoading(false);
@@ -83,11 +83,11 @@ export default function RegisterPage() {
         </div>
 
         <div className="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md mx-auto">
-          <h2 className="text-2xl font-bold text-center mb-6 text-gray-900">Реєстрація в MeetSpace</h2>
+          <h2 className="text-2xl font-bold text-center mb-6 text-gray-900">Register for MeetSpace</h2>
 
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm text-gray-500 mb-1">Ім'я</label>
+              <label className="block text-sm text-gray-500 mb-1">Name</label>
               <input
                 type="text"
                 name="name"
@@ -95,7 +95,7 @@ export default function RegisterPage() {
                 onChange={handleChange}
                 required
                 className="w-full p-4 border border-gray-200 rounded-2xl bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-300"
-                placeholder="Іван Іванов"
+                placeholder="John Doe"
               />
             </div>
 
@@ -114,7 +114,7 @@ export default function RegisterPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm text-gray-500 mb-1">Пароль</label>
+                <label className="block text-sm text-gray-500 mb-1">Password</label>
                 <input
                   type="password"
                   name="password"
@@ -127,7 +127,7 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-500 mb-1">Підтвердіть пароль</label>
+                <label className="block text-sm text-gray-500 mb-1">Confirm password</label>
                 <input
                   type="password"
                   name="confirmPassword"
@@ -147,13 +147,13 @@ export default function RegisterPage() {
               disabled={loading}
               className="w-full bg-gray-900 hover:bg-gray-800 disabled:bg-gray-300 text-white font-medium py-3 rounded-2xl transition"
             >
-              {loading ? 'Реєстрація...' : 'Зареєструватися'}
+              {loading ? 'Registering...' : 'Register'}
             </button>
           </form>
 
           <p className="text-center mt-6 text-sm text-gray-600">
-            Вже маєте акаунт?{' '}
-            <Link href="/login" className="text-gray-900 hover:underline font-medium">Увійти</Link>
+            Already have an account?{' '}
+            <Link href="/login" className="text-gray-900 hover:underline font-medium">Sign in</Link>
           </p>
         </div>
       </div>

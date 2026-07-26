@@ -26,6 +26,6 @@ export type Booking = {
   startTime: number; // unix ms
   endTime: number;   // unix ms
   createdBy: string; 
-  attendees: string[]; // uid[] тих, хто приєднався
+  attendees: string[]; // uid[] of users who joined
   createdAt: number;
 };

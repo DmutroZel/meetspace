@@ -75,7 +75,7 @@ export default function RoomsPage() {
   };
 
   const handleDeleteRoom = async (id: string) => {
-    if (confirm('Видалити кімнату? Це також вплине на всі бронювання в ній.')) {
+    if (confirm('Delete room? This will also affect all bookings in it.')) {
       await deleteRoom(id);
       loadRooms();
     }
@@ -97,11 +97,11 @@ export default function RoomsPage() {
     try {
       const foundUser = await findUserByEmail(inviteEmail);
       if (!foundUser) {
-        setInviteError('Користувача з таким email не знайдено. Він має спершу зареєструватись.');
+        setInviteError('User with this email was not found. They must register first.');
         return;
       }
       if (membersRoom.members?.[foundUser.uid]) {
-        setInviteError('Цей користувач вже є учасником кімнати.');
+        setInviteError('This user is already a member of the room.');
         return;
       }
       await addMemberToRoom(membersRoom.id, foundUser.uid, inviteRole);
@@ -110,7 +110,7 @@ export default function RoomsPage() {
       setMembersRoom(updated.find((r: Room) => r.id === membersRoom.id) || null);
       setInviteEmail('');
     } catch {
-      setInviteError('Помилка. Спробуйте ще раз.');
+      setInviteError('Error. Please try again.');
     } finally {
       setInviteLoading(false);
     }
@@ -119,7 +119,7 @@ export default function RoomsPage() {
   const handleRemoveMember = async (memberUid: string) => {
     if (!membersRoom) return;
     if (memberUid === membersRoom.ownerId) {
-      alert('Не можна видалити власника кімнати.');
+      alert('You cannot remove the room owner.');
       return;
     }
     await removeMemberFromRoom(membersRoom.id, memberUid);
@@ -129,25 +129,25 @@ export default function RoomsPage() {
   };
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-gray-500">Завантаження...</div>;
+    return <div className="min-h-screen flex items-center justify-center text-gray-500">Loading...</div>;
   }
 
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-10">
-          <h1 className="text-4xl font-bold text-gray-900">Переговорні кімнати</h1>
+          <h1 className="text-4xl font-bold text-gray-900">Meeting Rooms</h1>
           <button
             onClick={openCreateModal}
             className="bg-indigo-600 text-white px-6 py-3 rounded-2xl hover:bg-indigo-700 transition font-medium"
           >
-            + Додати кімнату
+            + Add room
           </button>
         </div>
 
         {myRooms.length === 0 ? (
           <p className="text-center text-gray-500 py-20">
-            Ви поки не є учасником жодної кімнати. Створіть свою першу кімнату.
+            You are not a member of any rooms yet. Create your first room.
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -161,10 +161,10 @@ export default function RoomsPage() {
                     {isAdmin(room) ? 'Admin' : 'User'}
                   </span>
                 </div>
-                <p className="text-gray-600 mb-4">{room.description || 'Без опису'}</p>
+                <p className="text-gray-600 mb-4">{room.description || 'No description'}</p>
                 <p className="text-gray-500 mb-4">
-                  Місткість: <span className="font-medium text-gray-800">{room.capacity}</span> осіб ·{' '}
-                  {Object.keys(room.members || {}).length} учасник(ів)
+                  Capacity: <span className="font-medium text-gray-800">{room.capacity}</span> people ·{' '}
+                  {Object.keys(room.members || {}).length} member(s)
                 </p>
 
                 <div className="flex gap-2">
@@ -172,7 +172,7 @@ export default function RoomsPage() {
                     onClick={() => openMembersModal(room)}
                     className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-gray-700 text-sm font-medium transition"
                   >
-                    Учасники
+                    Members
                   </button>
                   {isAdmin(room) && (
                     <>
@@ -180,13 +180,13 @@ export default function RoomsPage() {
                         onClick={() => openEditModal(room)}
                         className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-gray-700 text-sm font-medium transition"
                       >
-                        Редагувати
+                        Edit
                       </button>
                       <button
                         onClick={() => handleDeleteRoom(room.id)}
                         className="flex-1 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-sm font-medium transition"
                       >
-                        Видалити
+                        Delete
                       </button>
                     </>
                   )}
@@ -201,30 +201,30 @@ export default function RoomsPage() {
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white p-8 rounded-3xl w-full max-w-md shadow-2xl">
             <h2 className="text-2xl font-bold mb-6 text-gray-900">
-              {editingRoom ? 'Редагувати кімнату' : 'Нова кімната'}
+              {editingRoom ? 'Edit room' : 'New room'}
             </h2>
             <form onSubmit={handleSubmitRoom} className="space-y-5">
               <input
-                type="text" placeholder="Назва кімнати" value={formData.name}
+                type="text" placeholder="Room name" value={formData.name}
                 onChange={e => setFormData({ ...formData, name: e.target.value })}
                 required className="w-full p-4 border border-gray-300 rounded-2xl"
               />
               <textarea
-                placeholder="Опис" value={formData.description}
+                placeholder="Description" value={formData.description}
                 onChange={e => setFormData({ ...formData, description: e.target.value })}
                 className="w-full p-4 border border-gray-300 rounded-2xl h-28"
               />
               <input
-                type="number" min={1} placeholder="Місткість" value={formData.capacity}
+                type="number" min={1} placeholder="Capacity" value={formData.capacity}
                 onChange={e => setFormData({ ...formData, capacity: +e.target.value })}
                 className="w-full p-4 border border-gray-300 rounded-2xl"
               />
               <div className="flex gap-4 pt-2">
                 <button type="button" onClick={() => setShowRoomModal(false)} className="flex-1 py-3 border border-gray-300 rounded-2xl">
-                  Скасувати
+                  Cancel
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-indigo-600 text-white rounded-2xl hover:bg-indigo-700">
-                  Зберегти
+                  Save
                 </button>
               </div>
             </form>
@@ -235,7 +235,7 @@ export default function RoomsPage() {
       {membersRoom && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white p-8 rounded-3xl w-full max-w-md shadow-2xl">
-            <h2 className="text-2xl font-bold mb-6 text-gray-900">Учасники — {membersRoom.name}</h2>
+            <h2 className="text-2xl font-bold mb-6 text-gray-900">Members — {membersRoom.name}</h2>
 
             <div className="space-y-3 mb-6 max-h-56 overflow-y-auto">
               {Object.entries(membersRoom.members || {}).map(([memberUid, role]) => (
@@ -249,7 +249,7 @@ export default function RoomsPage() {
                       onClick={() => handleRemoveMember(memberUid)}
                       className="text-red-500 hover:text-red-700 text-sm"
                     >
-                      Видалити
+                      Remove
                     </button>
                   )}
                 </div>
@@ -259,7 +259,7 @@ export default function RoomsPage() {
             {isAdmin(membersRoom) && (
               <form onSubmit={handleInvite} className="space-y-3 border-t pt-5">
                 <input
-                  type="email" placeholder="Email користувача" value={inviteEmail}
+                  type="email" placeholder="User email" value={inviteEmail}
                   onChange={e => setInviteEmail(e.target.value)}
                   required className="w-full p-3 border border-gray-300 rounded-xl"
                 />
@@ -276,7 +276,7 @@ export default function RoomsPage() {
                   type="submit" disabled={inviteLoading}
                   className="w-full py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 disabled:bg-gray-400"
                 >
-                  {inviteLoading ? 'Додавання...' : 'Запросити'}
+                  {inviteLoading ? 'Adding...' : 'Invite'}
                 </button>
               </form>
             )}
@@ -285,7 +285,7 @@ export default function RoomsPage() {
               onClick={() => setMembersRoom(null)}
               className="w-full mt-4 py-2.5 text-gray-500 hover:text-gray-700 text-sm"
             >
-              Закрити
+              Close
             </button>
           </div>
         </div>

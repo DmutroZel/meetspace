@@ -25,7 +25,7 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, formData.email, formData.password);
       router.push('/');
     } catch {
-      setError('Невірний email або пароль');
+      setError('Invalid email or password');
     } finally {
       setLoading(false);
     }
@@ -42,7 +42,7 @@ export default function LoginPage() {
         </div>
 
         <div className="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md mx-auto">
-          <h2 className="text-2xl font-bold text-center mb-6 text-gray-900">Увійти в MeetSpace</h2>
+          <h2 className="text-2xl font-bold text-center mb-6 text-gray-900">Sign in to MeetSpace</h2>
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
@@ -59,7 +59,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm text-gray-500 mb-2">Пароль</label>
+              <label className="block text-sm text-gray-500 mb-2">Password</label>
               <input
                 type="password"
                 name="password"
@@ -78,13 +78,13 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full bg-gray-900 hover:bg-gray-800 disabled:bg-gray-300 text-white font-medium py-3 rounded-2xl transition"
             >
-              {loading ? 'Вхід...' : 'Увійти'}
+              {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
 
           <p className="text-center mt-6 text-sm text-gray-600">
-            Немає акаунту?{' '}
-            <Link href="/register" className="text-gray-900 hover:underline font-medium">Зареєструватися</Link>
+            Don't have an account?{' '}
+            <Link href="/register" className="text-gray-900 hover:underline font-medium">Register</Link>
           </p>
         </div>
       </div>

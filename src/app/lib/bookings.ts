@@ -13,7 +13,6 @@ export async function fetchBookingsForRoom(roomId: string): Promise<Booking[]> {
 
 export async function fetchBookingsForRooms(roomIds: string[]): Promise<Booking[]> {
   if (roomIds.length === 0) return [];
-  // Firestore 'in' обмежений 30 значеннями - достатньо для цього масштабу
   const q = query(collection(db, 'bookings'), where('roomId', 'in', roomIds));
   const snapshot = await getDocs(q);
   return snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Booking));
@@ -44,11 +43,11 @@ export async function createBooking(data: {
   createdBy: string;
 }) {
   if (data.startTime >= data.endTime) {
-    throw new Error('Час завершення має бути пізніше за час початку');
+    throw new Error('End time must be after start time');
   }
   const conflict = await hasConflict(data.roomId, data.startTime, data.endTime);
   if (conflict) {
-    throw new Error('Кімната вже заброньована на цей час');
+    throw new Error('Room is already booked for this time');
   }
   return addDoc(collection(db, 'bookings'), {
     ...data,
@@ -63,11 +62,11 @@ export async function updateBooking(
   data: { title: string; description?: string; startTime: number; endTime: number }
 ) {
   if (data.startTime >= data.endTime) {
-    throw new Error('Час завершення має бути пізніше за час початку');
+    throw new Error('End time must be after start time');
   }
   const conflict = await hasConflict(roomId, data.startTime, data.endTime, id);
   if (conflict) {
-    throw new Error('Кімната вже заброньована на цей час');
+    throw new Error('Room is already booked for this time');
   }
   return updateDoc(doc(db, 'bookings', id), data);
 }

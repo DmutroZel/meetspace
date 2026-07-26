@@ -45,7 +45,7 @@ export async function findUserByEmail(email: string): Promise<UserProfile | null
 export async function addMemberToRoom(roomId: string, uid: string, role: Role) {
   const roomRef = doc(db, 'rooms', roomId);
   const roomSnap = await getDoc(roomRef);
-  if (!roomSnap.exists()) throw new Error('Кімнату не знайдено');
+  if (!roomSnap.exists()) throw new Error('Room not found');
   const room = roomSnap.data() as Room;
   const members = { ...room.members, [uid]: role };
   return updateDoc(roomRef, { members });
@@ -54,7 +54,7 @@ export async function addMemberToRoom(roomId: string, uid: string, role: Role) {
 export async function removeMemberFromRoom(roomId: string, uid: string) {
   const roomRef = doc(db, 'rooms', roomId);
   const roomSnap = await getDoc(roomRef);
-  if (!roomSnap.exists()) throw new Error('Кімнату не знайдено');
+  if (!roomSnap.exists()) throw new Error('Room not found');
   const room = roomSnap.data() as Room;
   const members = { ...room.members };
   delete members[uid];
