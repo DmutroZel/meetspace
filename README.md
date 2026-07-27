@@ -1,3 +1,17 @@
+
+
+<p align="center">
+  <img src="https://github.com/DmytroZelenyi/meetspace/blob/main/public/image.png?raw=true" alt="Project preview" width="600">
+</p>
+
+
+
+
+
+
+
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
